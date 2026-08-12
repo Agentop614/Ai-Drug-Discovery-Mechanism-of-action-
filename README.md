@@ -118,3 +118,57 @@ data file download from kaggle https://www.kaggle.com/competitions/lish-moa/data
    ```bash
    git clone [https://github.com/your-username/Mechanism-of-Action-MoA-Prediction.git](https://github.com/your-username/Mechanism-of-Action-MoA-Prediction.git)
    cd Mechanism-of-Action-MoA-Prediction
+
+Create a Python 3.11 Virtual Environment:
+
+Windows (PowerShell):
+py -3.11 -m venv venv
+.\venv\Scripts\Activate
+
+Install dependencies
+pip install --upgrade pip
+pip install -r requirements.txt
+
+
+🖥️ Usage Guide for app 
+1. Data Preprocessing (Notebook Execution)
+To prepare raw Kaggle HTS datasets for prediction, run the preprocessing block in MOA.ipynb or execute this Python snippet:
+
+
+import pandas as pd
+
+# Load raw sample data
+df = pd.read_csv("sample_raw.csv")
+
+# Clean metadata and perform One-Hot Encoding
+df = df.drop(columns=['sig_id'], errors='ignore')
+df = pd.get_dummies(df, columns=['cp_type', 'cp_time', 'cp_dose'])
+df = df.astype(float)
+
+# Export for Streamlit upload
+df.to_csv("processed_sample.csv", index=False)
+
+
+
+2. Launching the Streamlit Web App
+Ensure your virtual environment is active, then run:
+streamlit run app.py
+
+
+🧪 Streamlit Web Application
+The user interface allows scientists to interact with the model seamlessly:
+
+Drag-and-Drop: Upload any preprocessed HTS CSV dataset.
+
+Data Preview: Displays a quick preview dataframe of the uploaded cellular profiles.
+
+Live Inference: Runs a forward pass through the 600-neuron network.
+
+Target Translation: Translates active output prediction vectors (1s) into plain-English biological terms (e.g., ✅ flt3_inhibitor, ✅ proteasome_inhibitor).
+
+
+
+🎯 Results & Biological InsightsThe trained neural network captured real-world pharmacological phenomena:Polypharmacology & Homology: Automatically co-predicted flt3_inhibitor, kit_inhibitor, and pdgfr_inhibitor for single compounds, matching the known biological overlap of Receptor Tyrosine Kinase ATP-binding pockets.Pathway Interactions: Accurately linked proteasome inhibition to downstream $\text{NF-}\kappa\text{B}$ pathway suppression.
+
+
+
