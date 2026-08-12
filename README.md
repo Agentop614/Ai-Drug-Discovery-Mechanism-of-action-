@@ -168,7 +168,23 @@ Target Translation: Translates active output prediction vectors (1s) into plain-
 
 
 
-🎯 Results & Biological InsightsThe trained neural network captured real-world pharmacological phenomena:Polypharmacology & Homology: Automatically co-predicted flt3_inhibitor, kit_inhibitor, and pdgfr_inhibitor for single compounds, matching the known biological overlap of Receptor Tyrosine Kinase ATP-binding pockets.Pathway Interactions: Accurately linked proteasome inhibition to downstream $\text{NF-}\kappa\text{B}$ pathway suppression.
+🎯 Results & Biological InsightsThe trained neural network captured real-world pharmacological phenomena:Polypharmacology & Homology: Automatically co-predicted flt3_inhibitor, kit_inhibitor, and pdgfr_inhibitor for single compounds, matching the known biological overlap of Receptor Tyrosine
+Kinase ATP-binding pockets.Pathway Interactions: Accurately linked proteasome inhibition to downstream $\text{NF-}\kappa\text{B}$ pathway suppression.
+
+
+Live see this 
+user upload a data of their lab after that predict it 
+<img width="1919" height="1199" alt="image" src="https://github.com/user-attachments/assets/6d391a3d-d2cd-44f2-b080-6bfe2023a727" />
+
+See this like for each drug there is some response
+<img width="1653" height="1066" alt="image" src="https://github.com/user-attachments/assets/864a03a5-846a-4cfb-9227-8f6f279360be" />
+
+
+
+📜 License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+
 
 
 
